@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "EYfRqyohNl0=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\d.kunicin\\source\\repos\\LessonNLog\\LessonNLog.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\d.kunicin\\.nuget\\packages\\autofac\\8.4.0\\autofac.8.4.0.nupkg.sha512",
+    "C:\\Users\\d.kunicin\\.nuget\\packages\\nlog\\6.0.2\\nlog.6.0.2.nupkg.sha512",
+    "C:\\Users\\d.kunicin\\.nuget\\packages\\nlog.config\\4.7.15\\nlog.config.4.7.15.nupkg.sha512",
+    "C:\\Users\\d.kunicin\\.nuget\\packages\\nlog.schema\\6.0.2\\nlog.schema.6.0.2.nupkg.sha512",
+    "C:\\Users\\d.kunicin\\.nuget\\packages\\system.diagnostics.diagnosticsource\\8.0.1\\system.diagnostics.diagnosticsource.8.0.1.nupkg.sha512"
+  ],
+  "logs": []
+}
