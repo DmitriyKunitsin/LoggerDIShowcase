@@ -12,6 +12,9 @@ namespace LessonNLog.logs.Loggers
 {
     public class LoggerRus : CustomLoggerConfigurator
     {
+        public LoggerRus() : base()
+        {
+        }
         public LoggerRus(string filePath) : base(nameof(LoggerRus), filePath)
         {
         }
@@ -25,7 +28,7 @@ namespace LessonNLog.logs.Loggers
             var fileTarget = new FileTarget($"{Name}FileTarget")
             {
                 FileName = _filePath,
-                Layout = "${logger} | ${date} | [${level}] | ${message}",
+                Layout = Layout,
             };
             config.AddTarget(fileTarget);
 

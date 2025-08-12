@@ -17,3 +17,4 @@ C:\Users\d.kunicin\source\repos\LessonNLog\obj\Debug\net9.0\LessonNLog.genruntim
 C:\Users\d.kunicin\source\repos\LessonNLog\obj\Debug\net9.0\ref\LessonNLog.dll
 C:\Users\d.kunicin\source\repos\LessonNLog\bin\Debug\net9.0\NLog.Config
 C:\Users\d.kunicin\source\repos\LessonNLog\bin\Debug\net9.0\Autofac.dll
+C:\Users\d.kunicin\source\repos\LessonNLog\obj\Debug\net9.0\LessonNLog.sourcelink.json

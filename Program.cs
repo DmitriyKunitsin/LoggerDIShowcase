@@ -10,17 +10,23 @@ public class Program
 {
     public static void Main()
     {
-
         var builder = new ContainerBuilder();
 
         builder.RegisterModule<LoggingModule>();
-        builder.RegisterType<MyPluginsRus>();
-        builder.RegisterType<OtherPlugin>();
-        builder.RegisterType<MupPlugin>();
+
+        Assembly assembly = Assembly.GetExecutingAssembly();
+        builder.RegisterAssemblyTypes(assembly)
+            .Where(t => t.Name.EndsWith("Plugin"));
+        //builder.RegisterType<MyRusPlugin>()
+        //    .OnActivated(e => e.Instance.DoWork());
+        //builder.RegisterType<OtherPlugin>()
+        //    .OnActivated(e => e.Instance.DoWork());
+        //builder.RegisterType<MupPlugin>()
+        //    .OnActivated(e => e.Instance.DoWork());
 
         var container = builder.Build();
 
-        MyPluginsRus myPlugins = container.Resolve<MyPluginsRus>();
+        MyRusPlugin myPlugins = container.Resolve<MyRusPlugin>();
         OtherPlugin otherPlugin = container.Resolve<OtherPlugin>();
         MupPlugin mupPlugin = container.Resolve<MupPlugin>();
 

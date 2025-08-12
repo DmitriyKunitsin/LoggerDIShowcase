@@ -5,9 +5,9 @@ using NLog;
 
 namespace LessonNLog.Plugins
 {
-    public class MyPluginsRus : APlugin
+    public class MyRusPlugin : APlugin
     {
-        public MyPluginsRus(IIndex<string, ICustomLoggerConfigurator> loggers) : base(loggers[nameof(LoggerRus)])
+        public MyRusPlugin(IIndex<string, ICustomLoggerConfigurator> loggers) : base(loggers[nameof(LoggerRus)])
         {
         }
 

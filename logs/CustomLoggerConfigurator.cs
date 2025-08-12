@@ -14,7 +14,8 @@ namespace LessonNLog.logs
         // Имя логгера, используется для создания правила и таргета
         protected readonly string _loggerName;
         // Путь к файлу для записи логов
-        protected readonly string _filePath;
+        public virtual string _filePath { get; set; }
+        public virtual string Layout { get; set; } = "${longdate} [${level}] ${message}";
         /// <summary>
         /// Имя конфигуратора, должно быть задано в наследниках
         /// </summary>
@@ -32,7 +33,7 @@ namespace LessonNLog.logs
         /// - Off     : отключение логирования.
         /// - Default == Trace
         /// </summary>
-        public virtual LogLevel LogLevel { get; protected set; } = LogLevel.Trace;
+        public virtual LogLevel LogLevel { get; set; } = LogLevel.Trace;
 
         /// <summary>
         /// Конструктор, инициализирует имя логгера и путь к файлу
@@ -44,6 +45,11 @@ namespace LessonNLog.logs
             Name = loggerName;
             _loggerName = loggerName;
             _filePath = Path.GetFullPath(Path.Combine(Path.GetFullPath(filePath), $"{loggerName}.log"));
+        }
+        public CustomLoggerConfigurator()
+        {
+            Name = this.GetType().Name;
+            _loggerName = this.GetType().Name;
         }
         /// <summary>
         /// Конструктор, инициализирует путь к файлу
@@ -77,13 +83,13 @@ namespace LessonNLog.logs
         /// https://nlog-project.org/config/?tab=layout-renderers
         /// Пример параметров : "${longdate} [${level}] ${message}"
         /// </param>
-        private void AddFileTarget(LoggingConfiguration config, string layout = "${longdate} [${level}] ${message}")
+        private void AddFileTarget(LoggingConfiguration config)
         {
             // Создание файла таргета с уникальным именем
             var fileTarget = new FileTarget($"{_loggerName}FileTarget")
             {
                 FileName = _filePath,// Путь к файлу логов
-                Layout = layout // Формат записи логов
+                Layout = Layout // Формат записи логов
             };
             // Добавляем таргет в конфигурацию
             config.AddTarget(fileTarget);
