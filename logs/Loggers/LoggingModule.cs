@@ -7,6 +7,13 @@ namespace LessonNLog.logs.Loggers
     {
         protected override void Load(ContainerBuilder builder)
         {
+            builder.RegisterType<LoggerBase>()
+                .Named<ICustomLoggerConfigurator>(nameof(LoggerMUP))
+                .InstancePerDependency();
+          
+            builder.RegisterType<LoggerNavigator>()
+                .Named<ICustomLoggerConfigurator>(nameof(LoggerNavigator))
+                .InstancePerDependency();
             /* Logger MUP */
             builder.RegisterType<LoggerMUP>()
                 .Named<ICustomLoggerConfigurator>(nameof(LoggerMUP))

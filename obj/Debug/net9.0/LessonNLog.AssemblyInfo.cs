@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LessonNLog")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+43b2580b839b3fa027fc72c15aebc270a4f20eeb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5a41bbaa823116b818b76ce51ddea98a95b25508")]
 [assembly: System.Reflection.AssemblyProductAttribute("LessonNLog")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LessonNLog")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

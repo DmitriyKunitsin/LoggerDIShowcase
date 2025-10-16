@@ -1,21 +1,21 @@
 ﻿using NLog;
 using NLog.Config;
 using NLog.Targets;
-using System.Diagnostics;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace LessonNLog.logs
 {
-    /// <summary>
-    /// Абстрактный базовый класс для конфигураторов логгеров,
-    /// реализующий общую логику и хранящий имя логгера и путь к файлу.
-    /// </summary>
     public abstract class CustomLoggerConfigurator : ICustomLoggerConfigurator
     {
         // Имя логгера, используется для создания правила и таргета
         protected readonly string _loggerName;
         // Путь к файлу для записи логов
         public virtual string _filePath { get; set; }
-        public virtual string Layout { get; set; } = "${longdate} [${level}] ${message}";
+        public virtual string Layout { get; set; } = "${longdate} [${level}] ${message} ${stacktrace} | ${callsite} line ${callsite-linenumber}  path [ ${callsite-filename} ]";
         /// <summary>
         /// Имя конфигуратора, должно быть задано в наследниках
         /// </summary>
@@ -50,6 +50,7 @@ namespace LessonNLog.logs
         {
             Name = this.GetType().Name;
             _loggerName = this.GetType().Name;
+            _filePath = Path.GetFullPath(Path.Combine(Path.GetFullPath(@"C:\Users\d.kunicin\source\repos\LessonNLog\logs\logs_txt"), $"{this.GetType().Name}.log"));
         }
         /// <summary>
         /// Конструктор, инициализирует путь к файлу
@@ -74,7 +75,7 @@ namespace LessonNLog.logs
         }
         /// <summary>
         /// Вспомогательный метод для добавления файлового таргета и правила в конфигурацию.
-        /// Использует имя логгера и путь к файлу из полей класса.
+        /// Использует имя логгера, уровень логирования и путь к файлу из полей класса.
         /// </summary>
         /// <param name="config">Объект конфигурации NLog</param>
         /// <param name="layout">
@@ -95,7 +96,7 @@ namespace LessonNLog.logs
             config.AddTarget(fileTarget);
             // Создаем правило для логгера с именем _loggerName,
             // принимающее логи начиная с уровня Trace
-            var rule = new LoggingRule(_loggerName, LogLevel.Trace, fileTarget);
+            var rule = new LoggingRule(_loggerName, LogLevel, fileTarget);
             config.LoggingRules.Add(rule);
         }
 
